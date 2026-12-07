@@ -1,10 +1,3 @@
-apiVersion: "nais.io/v1alpha1"
-kind: "Application"
-metadata:
-  name: pdfgenrs-test
-  namespace: pdfgen
-  labels:
-    team: pdfgen
 spec:
   image: {{ image }}
   port: 8080

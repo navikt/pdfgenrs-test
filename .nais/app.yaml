@@ -1,0 +1,16 @@
+apiVersion: nais.io/v1alpha1
+kind: Application
+metadata:
+  name: pdfgenrs-test
+  namespace: pdfgen
+  labels:
+    team: pdfgen
+
+spec:
+  port: 8080
+  replicas:
+    min: 1
+    max: 2
+    scalingStrategy:
+      cpu:
+        thresholdPercentage: 90
