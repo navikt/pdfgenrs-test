@@ -16,21 +16,19 @@ jobs:
       packages: "write"
       contents: "read"
       id-token: "write"
-    name: Checkout code and create docker tag
+    name: Checkout code and build docker image in GAR and deploy image
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: docker-build-push
-        uses: nais/docker-build-push@588f76a6f45aeb1e75d5e8417ec6ef6d79b2b39f # v0
+        uses: nais/docker-build-push@588f76a6f45aeb1e75d5e8417ec6ef6d79b2b39f
         id: docker-build-push
         with:
           team: pdfgen
-          identity_provider: ${{ secrets.NAIS_WORKLOAD_IDENTITY_PROVIDER }}
-          project_id: ${{ vars.NAIS_MANAGEMENT_PROJECT_ID }}
       - name: deploy to dev-gcp
-        uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
-        env:
-          CLUSTER: dev-gcp
-          RESOURCE: naiserator-dev.yaml
-          VAR: image=${{ steps.docker-build-push.outputs.image }}
+        run: |
+          nais apply .nais/app.yaml \
+            --environment dev-gcp \
+            --set spec.image="${{ needs.docker-build-push.outputs.image }}" \
+            --wait
