@@ -29,7 +29,7 @@ jobs:
       - name: Nais setup
         uses: nais/setup@v1
         with:
-          team: tsm
+          team: pdfgen
       - name: deploy to dev-gcp
         run: |
           nais apply .nais/app.yaml \

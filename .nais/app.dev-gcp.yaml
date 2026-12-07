@@ -1,5 +1,4 @@
 spec:
-  image: {{ image }}
   port: 8080
   env:
     - name: DEV_MODE
